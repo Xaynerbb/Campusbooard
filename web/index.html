@@ -1108,11 +1108,28 @@
 
         searchInput.addEventListener('input', filterEvents);
 
-        themeSelect.addEventListener('change', () => {
-    document.documentElement.dataset.theme = themeSelect.value;
-});
+        const savedTheme = localStorage.getItem('campusboard-theme');
+        const validThemes = ['light', 'dark', 'grey'];
 
-    </script>
+        const initialTheme = validThemes.includes(savedTheme)
+            ? savedTheme
+            : 'light';
+
+        // Restore the saved theme when the page loads
+        document.documentElement.dataset.theme = initialTheme;
+        themeSelect.value = initialTheme;
+
+        // Save the selected theme whenever the user changes it
+        themeSelect.addEventListener('change', () => {
+            const selectedTheme = themeSelect.value;
+
+            document.documentElement.dataset.theme = selectedTheme;
+
+            localStorage.setItem('campusboard-theme', selectedTheme);
+        });
+
+
+            </script>
 
 </body>
 </html>
