@@ -13,17 +13,71 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --navy: #101a35;
-            --blue: #4263eb;
-            --blue-light: #edf1ff;
-            --purple: #805ad5;
-            --text: #17213b;
-            --muted: #778198;
-            --bg: #f7f8fc;
-            --white: #ffffff;
-            --border: #e9ecf4;
-        }
+
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --navy: #101a35;
+    --blue: #4263eb;
+    --blue-light: #edf1ff;
+    --purple: #805ad5;
+
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+
+    --text: #17213b;
+    --muted: #778198;
+    --border: #e9ecf4;
+    --nav-text: #606b83;
+    --accent: #4263eb;
+    --accent-soft: #edf1ff;
+    --filter-text: #667085;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --navy: #0b1220;
+    --blue: #8198ff;
+    --blue-light: #293657;
+    --purple: #b39aff;
+
+    --bg: #111827;
+    --surface: #1f2937;
+    --surface-raised: #273449;
+
+    --text: #f9fafb;
+    --muted: #cbd5e1;
+    --border: #374151;
+    --nav-text: #d1d5db;
+    --accent: #9aafff;
+    --accent-soft: #293657;
+    --filter-text: #d1d5db;
+}
+
+:root[data-theme="grey"] {
+    color-scheme: light;
+
+    --navy: #273449;
+    --blue: #475569;
+    --blue-light: #e2e8f0;
+    --purple: #64748b;
+
+    --bg: #e5e7eb;
+    --surface: #f3f4f6;
+    --surface-raised: #ffffff;
+
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --nav-text: #475569;
+    --accent: #475569;
+    --accent-soft: #e2e8f0;
+    --filter-text: #475569;
+}
+
 
         * {
             margin: 0;
@@ -54,7 +108,7 @@
 
         header {
             width: 100%;
-            background: rgba(255,255,255,.94);
+            background: color-mix(in srgb, var(--surface) 94%, transparent);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border);
             position: sticky;
@@ -92,7 +146,7 @@
         nav a {
             font-size: 14px;
             font-weight: 600;
-            color: #606b83;
+            color: var(--nav-text);
             transition: .3s;
         }
 
@@ -110,6 +164,37 @@
         .nav-btn:hover {
             background: var(--blue);
             color: white;
+        }
+        .theme-control {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--nav-text);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .theme-control select {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+            transition: .3s;
+        }
+
+        .theme-control select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .theme-control select option {
+            background: var(--surface);
+            color: var(--text);
         }
 
         /* HERO */
@@ -235,7 +320,7 @@
             z-index: 5;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            background: white;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 14px;
             box-shadow: 0 15px 45px rgba(20,35,80,.08);
@@ -306,7 +391,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: white;
+            background: var(--surface);
             border: 1px solid var(--border);
             padding: 14px 18px;
             border-radius: 10px;
@@ -316,7 +401,7 @@
         }
 
         .search-bar:focus-within {
-            border-color: var(--blue);
+            border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(66,99,235,.1);
         }
 
@@ -334,6 +419,11 @@
             background: transparent;
         }
 
+        .search-bar input::placeholder {
+            color: var(--muted);
+            opacity: 1;
+        }
+
         /* FILTERS */
 
         .filters {
@@ -344,9 +434,9 @@
         }
 
         .filter-btn {
-            background: white;
+            background: var(--surface);
             border: 1px solid var(--border);
-            color: #667085;
+            color: var(--filter-text);
             padding: 10px 17px;
             border-radius: 30px;
             font-size: 12px;
@@ -357,10 +447,12 @@
 
         .filter-btn:hover,
         .filter-btn.active {
-            background: var(--navy);
+            background: var(--accent);
             color: white;
-            border-color: var(--navy);
-        }
+            border-color: var(--accent);
+}
+
+
 
         /* EVENT CARDS */
 
@@ -371,7 +463,8 @@
         }
 
         .event-card {
-            background: white;
+            background: var(--surface);
+            color: var(--text);
             border: 1px solid var(--border);
             border-radius: 13px;
             overflow: hidden;
@@ -381,9 +474,8 @@
         .event-card:hover {
             transform: translateY(-7px);
             box-shadow: 0 15px 40px rgba(20,35,80,.09);
-            border-color: #cbd5ff;
+            border-color: var(--accent);
         }
-
         .event-banner {
             height: 175px;
             padding: 22px;
@@ -464,6 +556,7 @@
             line-height: 1.8;
         }
 
+
         .event-meta {
             border-top: 1px solid var(--border);
             margin-top: 20px;
@@ -471,7 +564,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            color: #667085;
+            color: var(--muted);
             font-size: 12px;
         }
 
@@ -485,7 +578,7 @@
             color: var(--muted);
             padding: 35px;
             text-align: center;
-            background: white;
+            background: var(--surface);
             border-radius: 10px;
             border: 1px solid var(--border);
         }
@@ -671,11 +764,22 @@
         <div class="navbar">
             <a href="#" class="logo">Campus<span>Board.</span></a>
 
-            <nav>
-                <a href="#events">Events</a>
-                <a href="#about">About</a>
-                <a href="#events" class="nav-btn">Explore ↗</a>
-            </nav>
+            >
+                <nav>
+                    <a href="#events">Events</a>
+                    <a href="#about">About</a>
+
+                    <label class="theme-control" for="themeSelect">
+                        <span>Theme</span>
+                        <select id="themeSelect" aria-label="Choose colour theme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="grey">Grey</option>
+                        </select>
+                    </label>
+
+                    <a href="#events" class="nav-btn">Explore ↗</a>
+                </nav>
         </div>
     </header>
 
@@ -948,6 +1052,7 @@
         const eventCards = document.querySelectorAll('.event-card');
         const searchInput = document.getElementById('eventSearch');
         const noResults = document.getElementById('noResults');
+        const themeSelect = document.getElementById('themeSelect');
 
         let activeFilter = 'all';
 
@@ -1003,7 +1108,28 @@
 
         searchInput.addEventListener('input', filterEvents);
 
-    </script>
+        const savedTheme = localStorage.getItem('campusboard-theme');
+        const validThemes = ['light', 'dark', 'grey'];
+
+        const initialTheme = validThemes.includes(savedTheme)
+            ? savedTheme
+            : 'light';
+
+        // Restore the saved theme when the page loads
+        document.documentElement.dataset.theme = initialTheme;
+        themeSelect.value = initialTheme;
+
+        // Save the selected theme whenever the user changes it
+        themeSelect.addEventListener('change', () => {
+            const selectedTheme = themeSelect.value;
+
+            document.documentElement.dataset.theme = selectedTheme;
+
+            localStorage.setItem('campusboard-theme', selectedTheme);
+        });
+
+
+            </script>
 
 </body>
 </html>
