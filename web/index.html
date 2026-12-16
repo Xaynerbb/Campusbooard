@@ -13,17 +13,71 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --navy: #101a35;
-            --blue: #4263eb;
-            --blue-light: #edf1ff;
-            --purple: #805ad5;
-            --text: #17213b;
-            --muted: #778198;
-            --bg: #f7f8fc;
-            --white: #ffffff;
-            --border: #e9ecf4;
-        }
+       
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --navy: #101a35;
+    --blue: #4263eb;
+    --blue-light: #edf1ff;
+    --purple: #805ad5;
+
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+
+    --text: #17213b;
+    --muted: #778198;
+    --border: #e9ecf4;
+    --nav-text: #606b83;
+    --accent: #4263eb;
+    --accent-soft: #edf1ff;
+    --filter-text: #667085;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --navy: #0b1220;
+    --blue: #8198ff;
+    --blue-light: #293657;
+    --purple: #b39aff;
+
+    --bg: #111827;
+    --surface: #1f2937;
+    --surface-raised: #273449;
+
+    --text: #f9fafb;
+    --muted: #cbd5e1;
+    --border: #374151;
+    --nav-text: #d1d5db;
+    --accent: #9aafff;
+    --accent-soft: #293657;
+    --filter-text: #d1d5db;
+}
+
+:root[data-theme="grey"] {
+    color-scheme: light;
+
+    --navy: #273449;
+    --blue: #475569;
+    --blue-light: #e2e8f0;
+    --purple: #64748b;
+
+    --bg: #e5e7eb;
+    --surface: #f3f4f6;
+    --surface-raised: #ffffff;
+
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --nav-text: #475569;
+    --accent: #475569;
+    --accent-soft: #e2e8f0;
+    --filter-text: #475569;
+}
+
 
         * {
             margin: 0;
